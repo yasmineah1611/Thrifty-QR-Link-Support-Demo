@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thrifty UAE – Support Portal (Demo)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="container header">
+    <div class="brand">
+      <img id="logoEn" src="logo-en.png?v=1" alt="Thrifty Car Rental" class="logo">
+      <img id="logoAr" src="logo-ar.png?v=1" alt="تريفتي لتأجير السيارات" class="logo hidden">
+    </div>
+    <div class="actions">
+      <button id="langToggle" class="btn outline small">العربية</button>
+    </div>
+  </header>
+
+  <section class="container intro">
+    <p id="introText" class="muted">
+      If you have a problem, we will fix it. Our team is available 24/7.
+    </p>
+    <div class="note">
+      <strong>Demo mode</strong><br>
+      This prototype stores cases locally on your browser for demo. No data is sent anywhere. When ready, we will connect the form to your CRM.
+    </div>
+  </section>
+
+  <main class="container grid">
+    <section class="card span-2">
+      <h2 id="helpTitle">How would you like to get help?</h2>
+      <div class="grid two-col gap">
+        <button id="openForm" class="btn big"><span id="btnLog">Log a ticket</span></button>
+
+        <div class="card dashed">
+          <div class="row-start">
+            <h3 id="talkTitle">Talk to a live agent <span class="badge">24/7</span></h3>
+            <p id="talkSubtitle" class="muted">Choose your preferred channel. If chat is offline, leave your number for a quick callback.</p>
+            <div class="btn-row">
+              <a class="link" id="callUs" href="tel:+971500000000">Call us</a>
+              <a class="link" id="waUs" target="_blank" rel="noopener" href="https://wa.me/971500000000?text=I%20need%20help%20with%20my%20rental%20(From%20QR).">WhatsApp us</a>
+              <button class="btn outline small" id="webchatBtn" type="button">Web chat</button>
+              <button class="btn outline small" id="callbackBtn" type="button">Request a callback</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="successCard" class="success hidden">
+        <p class="muted small"><span id="successMsg">Ticket created successfully</span> (<span id="modeText">DEMO</span> mode)</p>
+        <p class="big">ID: <span id="ticketId"></span></p>
+        <p class="muted small" id="successDetail">Stored locally for demo only. No data was transmitted.</p>
+      </div>
+
+      <div id="cbSuccessCard" class="success hidden">
+        <p class="muted small"><span id="cbSuccessMsg">Callback request submitted</span> (<span id="cbModeText">DEMO</span> mode)</p>
+        <p class="big">ID: <span id="cbId"></span></p>
+        <p class="muted small" id="cbDetail">Your request is saved locally for demo. An agent will call you back in the LIVE version.</p>
+      </div>
+    </section>
+
+    <aside class="card">
+      <h2 id="qrTitle">QR & tracking</h2>
+      <div class="qr-box">
+        <img src="qr-thrifty.png?v=1" alt="QR code" width="200" height="200" class="qr-img">
+        <p class="muted tiny" id="qrNote">Scan to open this page. You can replace this image with your production QR later.</p>
+      </div>
+    </aside>
+  </main>
+
+  <section class="container">
+    <div class="tabs">
+      <button class="tab active" data-tab="list" id="tabListBtn">Recent tickets (demo)</button>
+      <button class="tab" data-tab="callbacks" id="tabCbBtn">Callback requests</button>
+    </div>
+    <div id="tab-list" class="tabpane">
+      <div id="tickets" class="grid two-col gap"></div>
+      <div id="noTickets" class="card muted">No tickets yet. Create one to see it appear here (stored in your browser for demo).</div>
+    </div>
+    <div id="tab-callbacks" class="tabpane hidden">
+      <div id="callbacks" class="grid two-col gap"></div>
+      <div id="noCallbacks" class="card muted">No callback requests yet.</div>
+    </div>
+  </section>
+
+  <!-- Ticket Modal -->
+  <dialog id="ticketModal" class="modal">
+    <form method="dialog" class="modal-card" id="ticketForm">
+      <h3 id="formTitle">Log a ticket</h3>
+      <div class="grid two-col gap">
+        <label class="stack">
+          <span class="tiny" id="lblName">Name</span>
+          <input class="input" name="name" required placeholder="Full name">
+        </label>
+        <label class="stack">
+          <span class="tiny" id="lblPhone">Phone</span>
+          <input class="input" name="phone" required placeholder="+9715xxxxxxx">
+        </label>
+        <label class="stack">
+          <span class="tiny" id="lblEmail">Email (optional)</span>
+          <input class="input" name="email" placeholder="name@example.com">
+        </label>
+        <label class="stack">
+          <span class="tiny" id="lblAgreement">Agreement no. (optional)</span>
+          <input class="input" name="agreement" placeholder="HOL/VRU/LTOL…">
+        </label>
+        <label class="stack">
+          <span class="tiny" id="lblPlate">Plate (optional)</span>
+          <input class="input" name="plate" placeholder="e.g. Dubai A 12345">
+        </label>
+        <label class="stack">
+          <span class="tiny" id="lblLocation">Location (optional)</span>
+          <input class="input" name="location" placeholder="Branch / Emirate">
+        </label>
+        <label class="stack span-2">
+          <span class="tiny" id="lblCategory">Issue category</span>
+          <select class="input" name="category">
+            <option>Service request</option>
+            <option>Replacement</option>
+            <option>Billing / fines</option>
+            <option>Cleanliness</option>
+            <option>Breakdown / emergency</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="stack span-2">
+          <span class="tiny" id="lblDesc">Describe the issue</span>
+          <textarea class="input" name="description" rows="4" required placeholder="Tell us what happened"></textarea>
+        </label>
+      </div>
+      <div class="row-end">
+        <button class="btn" id="createBtn">Create ticket</button>
+        <button class="btn outline" value="cancel" id="cancelBtn">Cancel</button>
+      </div>
+      <p class="tiny muted" id="consent">By submitting, you agree to be contacted about this request. Source: QR</p>
+    </form>
+  </dialog>
+
+  <!-- Callback Modal -->
+  <dialog id="callbackModal" class="modal">
+    <form method="dialog" class="modal-card" id="callbackForm">
+      <h3 id="cbTitle">Request a callback</h3>
+      <div class="grid two-col gap">
+        <label class="stack">
+          <span class="tiny" id="cbLblName">Name</span>
+          <input class="input" name="name" required placeholder="Full name">
+        </label>
+        <label class="stack">
+          <span class="tiny" id="cbLblPhone">Phone</span>
+          <input class="input" name="phone" required placeholder="+9715xxxxxxx">
+        </label>
+        <label class="stack span-2">
+          <span class="tiny" id="cbLblTime">Preferred time (optional)</span>
+          <input class="input" name="time" placeholder="e.g. Today 3–5 pm">
+        </label>
+        <label class="stack span-2">
+          <span class="tiny" id="cbLblNotes">Notes (optional)</span>
+          <textarea class="input" name="notes" rows="3" placeholder="Any additional details"></textarea>
+        </label>
+      </div>
+      <div class="row-end">
+        <button class="btn" id="cbCreateBtn">Submit request</button>
+        <button class="btn outline" value="cancel" id="cbCancelBtn">Cancel</button>
+      </div>
+      <p class="tiny muted" id="cbConsent">By submitting, you agree to be contacted about this request. Source: QR</p>
+    </form>
+  </dialog>
+
+  <footer class="container foot">
+    <p class="tiny muted">Prototype — Thrifty UAE</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
